@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   Github,
@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   ExternalLink,
 } from "lucide-react";
+import { CarouselControls, usePhoneLayout } from "./carousel-controls";
 import { cn } from "@/lib/utils";
 
 /* ---------- Types ---------- */
@@ -45,19 +46,21 @@ const fastSpring = {
 function ProjectGallery({
   images,
   title,
+  autoPlay,
 }: {
+  autoPlay: boolean;
   images: string[];
   title: string;
 }) {
   const [index, setIndex] = useState(0);
 
-  // Optional: Auto-cycle images on hover or after interval
   useEffect(() => {
+    if (!autoPlay) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % images.length);
     }, 5000);
     return () => clearInterval(timer);
-  }, [images.length]);
+  }, [autoPlay, images.length]);
 
   return (
     <div className="relative w-full aspect-16/10 group/gallery overflow-hidden bg-muted">
@@ -82,7 +85,7 @@ function ProjectGallery({
       </AnimatePresence>
 
       {/* Navigation Dots - Updated Styling */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-30">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-30 max-sm:gap-5">
         {images.map((_, idx) => (
           <button
             key={idx}
@@ -91,7 +94,7 @@ function ProjectGallery({
               setIndex(idx);
             }}
             className={cn(
-              "h-1.5 rounded-full transition-all duration-300",
+              "h-1.5 rounded-full transition-all duration-300 max-sm:relative max-sm:after:absolute max-sm:after:-inset-x-2 max-sm:after:-inset-y-3",
               index === idx
                 ? "w-8 bg-white"
                 : "w-1.5 bg-white/50 hover:bg-white/80",
@@ -196,15 +199,51 @@ const projects: Project[] = [
 /* ---------- Main Component ---------- */
 
 export function Projects() {
+  const phone = usePhoneLayout();
+  const reducedMotion = useReducedMotion();
+  const track = useRef<HTMLDivElement>(null);
+  const [current, setCurrent] = useState(0);
+
+  function step(direction: -1 | 1) {
+    const row = track.current;
+    if (!row) return;
+    const target = row.children[current + direction] as HTMLElement | undefined;
+    if (!target) return;
+    row.scrollTo({
+      left: target.offsetLeft - (row.children[0] as HTMLElement).offsetLeft,
+      behavior: reducedMotion ? "instant" : "smooth",
+    });
+  }
+
+  // Rotation can reset the track's scroll position when switching to the grid.
+  useEffect(() => {
+    const row = track.current;
+    if (!phone || !row) return;
+    const observer = new ResizeObserver(updatePosition);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, [phone]);
+
+  function updatePosition() {
+    const row = track.current;
+    if (!row || row.children.length < 2) return;
+    const first = row.children[0] as HTMLElement;
+    const second = row.children[1] as HTMLElement;
+    const stride = second.offsetLeft - first.offsetLeft;
+    if (!stride) return;
+    const nearest = Math.round(row.scrollLeft / stride);
+    setCurrent(Math.max(0, Math.min(nearest, projects.length - 1)));
+  }
+
   return (
-    <section id="projects" className="max-w-7xl mx-auto px-6 pt-0 pb-12">
-      <div className="flex flex-col mb-10">
+    <section id="projects" className="max-w-7xl mx-auto px-6 pt-0 pb-12 max-sm:w-full max-sm:scroll-mt-4">
+      <div className="flex flex-col mb-10 max-sm:mb-4">
         <motion.h2
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={fastSpring}
-          className="text-4xl md:text-6xl font-extrabold tracking-tight text-foreground mb-3"
+          className="max-sm:text-[1.75rem] text-4xl md:text-6xl font-extrabold tracking-tight text-foreground mb-3"
         >
           Project Showcase
         </motion.h2>
@@ -213,47 +252,56 @@ export function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ ...fastSpring, delay: 0.1 }}
-          className="text-lg md:text-xl text-muted-foreground font-medium max-w-2xl"
+          className="max-sm:hidden text-lg md:text-xl text-muted-foreground font-medium max-w-2xl"
         >
           A collection of my latest works and creations, built with precision
           and modern tech stacks.
         </motion.p>
       </div>
 
-      <div className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div
+        ref={track}
+        onScroll={phone ? updatePosition : undefined}
+        className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-sm:-mx-6 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-3 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:py-1 no-scrollbar"
+      >
         {projects.map((project, i) => (
           <motion.div
             key={project.title}
             initial={{ opacity: 0, y: 30 }}
+            animate={phone ? { opacity: 1, y: 0 } : undefined}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ ...fastSpring, delay: i * 0.1 }}
-            className="group flex flex-col h-full rounded-3xl border border-muted bg-card overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-sm hover:shadow-xl"
+            transition={phone ? { duration: 0 } : { ...fastSpring, delay: i * 0.1 }}
+            className="group flex flex-col h-full max-sm:h-auto max-sm:min-w-0 max-sm:shrink-0 max-sm:basis-[calc(100%-1.5rem)] max-sm:snap-start max-sm:snap-always max-sm:border-border max-sm:bg-background rounded-3xl border border-muted bg-card overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-sm hover:shadow-xl"
           >
             {/* Gallery Top */}
-            <ProjectGallery images={project.images} title={project.title} />
+            <ProjectGallery
+              images={project.images}
+              title={project.title}
+              autoPlay={!phone || (i === current && !reducedMotion)}
+            />
 
             {/* Content Bottom */}
-            <div className="flex flex-col grow p-6">
+            <div className="flex flex-col grow p-6 max-sm:p-4">
               {project.featured && (
                 <div className="flex items-center gap-1.5 text-primary text-[10px] font-bold tracking-widest uppercase mb-2">
                   <ShieldCheck size={14} /> Featured Project
                 </div>
               )}
 
-              <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
+              <h3 className="text-xl max-sm:text-lg font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
                 {project.title}
               </h3>
 
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6 line-clamp-2">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-sm:mb-4 max-sm:leading-5 sm:line-clamp-2">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-8 mt-auto">
+              <div className="flex flex-wrap gap-2 mb-8 mt-auto max-sm:gap-1.5 max-sm:mb-4">
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground"
+                    className="text-[10px] font-bold px-2.5 max-sm:px-2 max-sm:bg-muted py-1 rounded-md bg-secondary text-secondary-foreground"
                   >
                     {tag}
                   </span>
@@ -261,19 +309,26 @@ export function Projects() {
               </div>
 
               {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-3">
+              <div
+                className={cn(
+                  "grid grid-cols-2 gap-3",
+                  project.links && project.links.length > 1 &&
+                    "max-sm:grid-cols-[1fr_1fr_1.3fr] max-sm:gap-2 max-sm:[&_svg]:hidden max-sm:[&_span]:hidden",
+                  !project.links?.length && "max-sm:grid-cols-1",
+                )}
+              >
                 <Link
                   href={project.github}
                   target="_blank"
                   className={cn(
                     project.links && project.links.length > 1
-                      ? "col-span-2"
+                      ? "col-span-2 max-sm:col-span-1"
                       : "col-span-1",
                   )}
                 >
                   <Button
                     variant="outline"
-                    className="w-full h-10 border-muted hover:bg-secondary text-xs font-bold rounded-xl"
+                    className="w-full h-10 max-sm:h-11 max-sm:px-2 border-muted max-sm:border-border hover:bg-secondary text-xs font-bold rounded-xl"
                   >
                     <Github size={16} className="mr-2" /> Code
                   </Button>
@@ -286,7 +341,7 @@ export function Projects() {
                     target="_blank"
                     className="col-span-1"
                   >
-                    <Button className="w-full h-10 bg-primary hover:bg-primary/90 text-xs font-bold rounded-xl shadow-none">
+                    <Button className="w-full h-10 max-sm:h-11 max-sm:px-2 bg-primary hover:bg-primary/90 text-xs font-bold rounded-xl shadow-none">
                       {link.icon ? (
                         <span className="mr-2">{link.icon}</span>
                       ) : (
@@ -301,6 +356,13 @@ export function Projects() {
           </motion.div>
         ))}
       </div>
+      <CarouselControls
+        label="project"
+        index={current}
+        total={projects.length}
+        title={projects[current].title}
+        onStep={step}
+      />
     </section>
   );
 }
