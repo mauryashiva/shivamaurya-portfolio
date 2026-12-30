@@ -15,7 +15,7 @@ export function About() {
         </p>
 
         <p className="text-muted-foreground leading-relaxed mt-4 text-justify md:text-left">
-          I have developed multiple production-grade projects including an
+          I built Nivo, an e-commerce platform. My other projects include an
           AI-powered Supply Chain Management System, a real-time chat
           application using WebRTC, a deep learning media classification engine,
           and intelligent analytics dashboards. My goal is to contribute as a

@@ -11,8 +11,6 @@ import {
   UserCircle,
   ShieldCheck,
   ExternalLink,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -112,6 +110,19 @@ function ProjectGallery({
 /* ---------- Data ---------- */
 
 const projects: Project[] = [
+  {
+    title: "Nivo - E-Commerce Platform",
+    description:
+      "Online store with live stock checks and order history.",
+    github: "https://github.com/mauryashiva/nivo",
+    images: [
+      "/projects/nivo-1.webp",
+      "/projects/nivo-2.webp",
+      "/projects/nivo-3.webp",
+    ],
+    tags: ["Next.js", "NestJS", "TypeScript", "PostgreSQL"],
+    links: [{ label: "Live Demo", url: "https://nivo-client.vercel.app/" }],
+  },
   {
     title: "Supply Chain AI Dashboard",
     description:
