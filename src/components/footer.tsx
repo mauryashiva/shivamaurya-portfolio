@@ -1,6 +1,7 @@
 "use client";
 
 import { Github, Linkedin, Mail } from "lucide-react";
+import { contactMailto } from "@/lib/contact";
 
 const socialLinks = [
   {
@@ -33,7 +34,7 @@ const socialLinks = [
   },
   {
     name: "Email",
-    href: "mailto:mauryashiva060@gmail.com",
+    href: contactMailto,
     icon: <Mail size={20} />,
   },
 ];

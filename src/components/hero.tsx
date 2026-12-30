@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Github, Mail, FileText, Linkedin, Twitter } from "lucide-react";
 import { Typewriter } from "react-simple-typewriter";
 import { useEffect, useState } from "react";
+import { contactMailto } from "@/lib/contact";
+
 export function Hero() {
   const [radius, setRadius] = useState(130);
 
@@ -29,7 +31,7 @@ export function Hero() {
   const socialIcons = [
     {
       icon: <Mail size={18} color="#EA4335" />,
-      link: "mailto:mauryashiva060@gmail.com",
+      link: contactMailto,
       hoverBg: "hover:bg-[#EA4335]/10",
     },
     {
@@ -197,9 +199,7 @@ export function Hero() {
           >
             <Button
               className="gap-2 flex-1 md:flex-none text-xs sm:text-sm"
-              onClick={() =>
-                window.open("mailto:mauryashiva060@gmail.com", "_blank")
-              }
+              onClick={() => window.open(contactMailto, "_blank")}
             >
               <Mail size={16} />
               Contact

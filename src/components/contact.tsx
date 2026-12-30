@@ -2,7 +2,8 @@
 
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
+import { contactEmail, contactMailto } from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 /* ---------- Optimized "Super Fast" Animation Config ---------- */
@@ -59,15 +60,11 @@ const contactMethods: ContactMethod[] = [
     brandColor: "text-[#25D366]",
   },
   {
-    label: "Gmail",
-    value: "mauryashiva060@gmail.com",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="currentColor" className="w-7 h-7">
-        <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 010 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L12 9.573l8.073-6.08c1.618-1.214 3.927-.059 3.927 1.964z" />
-      </svg>
-    ),
+    label: "Email",
+    value: contactEmail,
+    icon: <Mail className="w-7 h-7" />,
     actionLabel: "Email Me",
-    href: "mailto:mauryashiva060@gmail.com",
+    href: contactMailto,
     color: "hover:bg-[#EA4335]/10",
     brandColor: "text-[#EA4335]",
   },
