@@ -322,15 +322,11 @@ html:has(.bay) {
   top: 25%;
   animation-delay: -1.9s;
 }
-.shore,
-.terrace {
+.shore {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   pointer-events: none;
-  aspect-ratio: 2/1;
-}
-.shore {
   --scene: url(/bay/coast.avif);
   margin-top: -3.4%;
   aspect-ratio: 1.78;
@@ -934,62 +930,7 @@ html:has(.bay) {
 }
 #contact {
   margin-top: 42px;
-}
-.terrace {
-  --scene: url(/bay/balcony.avif);
-}
-.flight {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-}
-.flight > path {
-  animation: trail 4s linear infinite;
-}
-.airmail {
-  offset-path: path("M137 94C217 124 254 36 214 45S250 148 350 36");
-  offset-anchor: 0 0;
-  offset-distance: 100%;
-  animation: dispatch 9s ease-in-out infinite;
-}
-.steam {
-  animation: vapour 2.9s ease-in-out infinite;
-}
-@keyframes trail {
-  to {
-    stroke-dashoffset: -72;
-  }
-}
-@keyframes dispatch {
-  0% {
-    opacity: 0;
-    offset-distance: 0%;
-  }
-  10% {
-    opacity: 1;
-  }
-  75%,
-  95% {
-    offset-distance: 100%;
-    opacity: 1;
-  }
-  100% {
-    offset-distance: 100%;
-    opacity: 0;
-  }
-}
-@keyframes vapour {
-  0% {
-    opacity: 0;
-    translate: 0 2px;
-  }
-  45% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    translate: 3px -10px;
-  }
+  border-top: 1px solid var(--line);
 }
 .say {
   text-align: center;
@@ -1465,22 +1406,7 @@ html:has(.bay) {
     margin: 24px auto 0;
   }
   #contact {
-    margin: 90px auto 0;
-    border-top: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: 1.18fr 1fr;
-    align-items: center;
-    overflow: hidden;
-  }
-  .terrace {
-    height: 100%;
-    min-height: 390px;
-    aspect-ratio: auto;
-  }
-  .flight {
-    width: 100%;
-    height: 100%;
-    top: 0;
+    margin: 72px auto 0;
   }
   .say {
     padding: 45px 0;

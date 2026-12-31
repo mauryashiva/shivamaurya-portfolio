@@ -78,29 +78,3 @@ export function Skyline() {
     </div>
   );
 }
-export function Terrace() {
-  return (
-    <div className="terrace" aria-hidden="true">
-      <div className="painting dawn" />
-      <div className="painting dusk" />
-      <svg viewBox="0 0 500 250" preserveAspectRatio="none" className="flight">
-        <path
-          d="M137 94C217 124 254 36 214 45S250 148 350 36"
-          fill="none"
-          stroke="#fff"
-          strokeWidth="1.6"
-          strokeDasharray="5 4"
-        />
-        <g className="airmail">
-          <path d="M-29 -10L9 0L-26 10L-20 1Z" fill="white" />
-          <path d="M-27 9L-20 1L8 0Z" fill="#abaded" />
-          <path d="M-20 1L-28 -4L8 0Z" fill="#d2d7ff" />
-        </g>
-        <g className="steam" stroke="#fff" strokeWidth="2" fill="none">
-          <path d="M150 189q-6 -6 0 -11t0 -10" />
-          <path d="M157 188q-5 -6 0 -10" />
-        </g>
-      </svg>
-    </div>
-  );
-}

@@ -38,7 +38,7 @@ import { certificates } from "./certificates";
 import { skillGroups } from "./skills";
 import { bayProjects } from "./projects";
 import { contactEmail, contactMailto } from "@/lib/contact";
-import { Skyline, Terrace } from "./skyline";
+import { Skyline } from "./skyline";
 import { Work, Gallery } from "./bay-work";
 
 const routes = [
@@ -335,7 +335,6 @@ function Contact() {
   }
   return (
     <section id="contact">
-      <Terrace />
       <div className="say">
         <h2>
           <span className="spark">✦</span> Let’s <em>talk</em>{" "}
