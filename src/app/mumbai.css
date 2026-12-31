@@ -308,6 +308,12 @@ html:has(.bay) {
   right: 93%;
   animation-delay: -2s;
 }
+.orbit nav {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: rotate(var(--turn, 0deg));
+}
 .orbit nav:before {
   content: "";
   position: absolute;
@@ -394,6 +400,8 @@ html:has(.bay) {
 }
 .orbit nav a {
   position: absolute;
+  pointer-events: auto;
+  transform: rotate(calc(-1 * var(--turn, 0deg)));
   top: calc(50% - 50% * cos(var(--angle)));
   left: calc(50% + 50% * sin(var(--angle)));
   translate: -50% -50%;
