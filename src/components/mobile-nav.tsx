@@ -39,8 +39,13 @@ export function MobileNav() {
       });
     };
 
+    // A direct link can scroll to its section before the navigation mounts.
+    const initialFrame = window.requestAnimationFrame(handleScroll);
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.cancelAnimationFrame(initialFrame);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const scrollTo = (id: string) => {
