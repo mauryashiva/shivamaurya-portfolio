@@ -38,6 +38,13 @@ import { certificates } from "./certificates";
 import { skillGroups } from "./skills";
 import { bayProjects } from "./projects";
 import { contactEmail, contactMailto } from "@/lib/contact";
+import { Portrait } from "./portrait";
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaWhatsapp,
+} from "react-icons/fa6";
 import { Skyline } from "./skyline";
 import { Work, Gallery } from "./bay-work";
 
@@ -72,26 +79,45 @@ const social = {
 };
 const external = { target: "_blank", rel: "noopener noreferrer" };
 type Panel = "Menu" | "About me" | "Skills" | "SKM Steels" | number;
-function Clock() {
-  const [clock, setClock] = useState("");
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-IN", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-    const tick = () => setClock(fmt.format(new Date()));
-    tick();
-    const timer = setInterval(tick, 10000);
-    return () => clearInterval(timer);
-  }, []);
+const whatsapp = "https://wa.me/917249898729";
+const orbitLinks = [
+  ["Email Shiva", contactMailto, Mail],
+  ["GitHub", social.GitHub, FaGithub],
+  ["LinkedIn", social.LinkedIn, FaLinkedinIn],
+  ["WhatsApp", whatsapp, FaWhatsapp],
+  ["X", social.X, FaXTwitter],
+] as const;
+
+function ProfileLinks() {
   return (
-    <span className="location">
-      <MapPin size={16} /> Mumbai, India <time>{clock}</time>
-    </span>
+    <div className="orbit">
+      <div className="orbit-trail" aria-hidden="true">
+        <i />
+        <i />
+      </div>
+      <Portrait />
+      <nav aria-label="Connect with Shiva">
+        {orbitLinks.map(([label, href, Icon], index) => (
+          <a
+            key={label}
+            style={
+              {
+                "--angle": `${-index / orbitLinks.length}turn`,
+              } as React.CSSProperties
+            }
+            href={href}
+            aria-label={label}
+            title={label}
+            {...(href.startsWith("https:") ? external : {})}
+          >
+            <Icon aria-hidden="true" />
+          </a>
+        ))}
+      </nav>
+    </div>
   );
 }
+
 function Navigation() {
   const ref = useRef<HTMLElement>(null);
   const [current, select] = useState<string>("top");
@@ -352,7 +378,7 @@ function Contact() {
           <a href={contactMailto} className="pill primary">
             Email me <ArrowUpRight />
           </a>
-          <a className="pill" href="https://wa.me/917249898729" {...external}>
+          <a className="pill" href={whatsapp} {...external}>
             WhatsApp <ArrowUpRight />
           </a>
         </div>
@@ -432,19 +458,24 @@ export default function Mumbai() {
       </header>
       <section id="hero" className="landing">
         <div className="constellation" aria-hidden="true" />
-        <div className="greeting">
-          <Clock />
-          <h1>
-            Shiva <em>Maurya</em>
-          </h1>
-          <p>Full-stack developer &amp; AI engineer</p>
-          <div className="bay-actions">
-            <a href="#projects" className="pill primary">
-              View work <ArrowDown />
-            </a>
-            <a href={social.Résumé} className="pill" {...external}>
-              Résumé <ArrowUpRight />
-            </a>
+        <div className="intro">
+          <ProfileLinks />
+          <div className="greeting">
+            <span className="location">
+              <MapPin size={17} /> Mumbai, India
+            </span>
+            <h1>
+              Shiva <em>Maurya</em>
+            </h1>
+            <p>Full-Stack Developer &amp; AI Engineer</p>
+            <div className="bay-actions">
+              <a href="#projects" className="pill primary">
+                View work <ArrowDown />
+              </a>
+              <a href={social.Résumé} className="pill" {...external}>
+                Résumé <ArrowUpRight />
+              </a>
+            </div>
           </div>
         </div>
         <Skyline />
