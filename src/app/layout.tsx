@@ -3,6 +3,11 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import type { Metadata } from "next";
 import Analytics from "./analytics";
 
+const shareImage = {
+  url: "https://www.shivamaurya.in/shiva-mumbai.jpg",
+  alt: "Shiva Maurya, Full-Stack Developer & AI Engineer, above the Mumbai skyline at dusk",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://shivamaurya.in"),
 
@@ -48,10 +53,10 @@ export const metadata: Metadata = {
     siteName: "Shiva Maurya Portfolio",
     images: [
       {
-        url: "/profile1.jpeg",
+        ...shareImage,
+        type: "image/jpeg",
         width: 1200,
         height: 630,
-        alt: "Shiva Maurya",
       },
     ],
     locale: "en_US",
@@ -63,7 +68,7 @@ export const metadata: Metadata = {
     title: "Shiva Maurya | Full Stack Developer",
     description:
       "Portfolio of Shiva Maurya showcasing AI and Full Stack projects.",
-    images: ["/profile1.jpeg"],
+    images: [shareImage],
     creator: "@themauryashiva",
   },
 
@@ -120,4 +125,3 @@ export default function RootLayout({
     </html>
   );
 }
-
