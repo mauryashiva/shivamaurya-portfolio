@@ -108,7 +108,22 @@ const moreProjects: Project[] = [
   },
 ];
 
-export const bayProjects = [featured, ...highlights, ...moreProjects];
+const komaWall: Project = {
+  title: "KomaWall",
+  summary: "Discover and apply animated video wallpapers for Windows.",
+  description:
+    "Browse live wallpapers, preview a scene in desktop or portrait mode, or upload an MP4 or WebM video. Copy the setup command to apply it on Windows.",
+  github: "https://github.com/mauryashiva/komawall",
+  links: [{ label: "Live demo", url: "https://getkomawall.vercel.app/" }],
+  technologies: ["Next.js", "NestJS", "TypeScript"],
+  screens: [
+    { src: "/projects/komawall-1.webp", label: "KomaWall wallpaper gallery" },
+    { src: "/projects/komawall-2.webp", label: "Windows desktop preview" },
+    { src: "/projects/komawall-3.webp", label: "Video upload form" },
+  ],
+};
+
+export const bayProjects = [featured, komaWall, ...highlights, ...moreProjects];
 export const studioProjects = [...highlights, featured, ...moreProjects];
 
 function ProjectLinks({ project }: { project: Project }) {

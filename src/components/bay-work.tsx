@@ -30,6 +30,7 @@ import { bayProjects } from "./projects";
 
 const tags: Record<string, string[]> = {
   Nivo: ["Full-stack"],
+  KomaWall: ["Full-stack"],
   "Supply Chain AI": ["Full-stack", "AI"],
   QuickChat: ["Full-stack", "AI"],
   GenreLab: ["AI"],

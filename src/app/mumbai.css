@@ -1007,6 +1007,9 @@ html:has(.bay) {
   .project-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .project-grid > .feature:last-child:nth-child(3n + 1) {
+    grid-column: 2;
+  }
 }
 
 #credentials {
