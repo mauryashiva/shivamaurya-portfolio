@@ -1,368 +1,342 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import {
-  Github,
-  LayoutDashboard,
-  UserCircle,
-  ShieldCheck,
-  ExternalLink,
-} from "lucide-react";
-import { CarouselControls, usePhoneLayout } from "./carousel-controls";
-import { cn } from "@/lib/utils";
-
-/* ---------- Types ---------- */
-
-type ProjectLink = {
-  label: string;
-  url: string;
-  icon?: React.ReactNode;
-};
+import { ArrowUpRight, ChevronDown, Maximize2, X } from "lucide-react";
+import { SiGithub } from "react-icons/si";
+import styles from "./projects.module.css";
 
 type Project = {
   title: string;
+  summary: string;
   description: string;
   github: string;
-  images: string[];
-  tags: string[];
-  featured?: boolean;
-  links?: ProjectLink[];
+  links?: { label: string; url: string }[];
+  technologies: string[];
+  cover?: string;
+  screens: { src: string; label: string }[];
 };
 
-/* ---------- Animation Constants ---------- */
-
-const fastSpring = {
-  type: "spring" as const,
-  stiffness: 260,
-  damping: 20,
+const featured: Project = {
+  title: "Nivo",
+  summary: "An online store with live stock checks and order history.",
+  description:
+    "Shoppers can browse products, check stock as they choose a variant, and review past orders.",
+  github: "https://github.com/mauryashiva/nivo",
+  links: [{ label: "Live demo", url: "https://nivo-client.vercel.app/" }],
+  technologies: ["Next.js", "NestJS", "PostgreSQL", "TypeScript"],
+  screens: [
+    { src: "/projects/nivo-1.webp", label: "Storefront" },
+    { src: "/projects/nivo-2.webp", label: "Product options and availability" },
+    { src: "/projects/nivo-3.webp", label: "Shopping bag" },
+  ],
 };
 
-/* ---------- Sub-Component: Professional Gallery ---------- */
+const highlights: Project[] = [
+  {
+    title: "Supply Chain AI",
+    summary: "Inventory and demand forecasting.",
+    description:
+      "A dashboard for tracking stock, orders and deliveries. Live inventory updates and demand forecasts help teams plan what to reorder.",
+    github: "https://github.com/mauryashiva/supply-chain-ai-dashboard",
+    links: [
+      { label: "Admin", url: "https://supply-chain-ai-dashboard-admin.vercel.app" },
+      { label: "Customer", url: "https://supply-chain-ai-dashboard-customer.vercel.app" },
+    ],
+    technologies: ["FastAPI", "React", "Supabase", "Groq AI", "WebSockets"],
+    screens: [
+      { src: "/projects/supplychain-1.png", label: "Inventory and revenue dashboard" },
+      { src: "/projects/supplychain-2.png", label: "Delivery map" },
+      { src: "/projects/supplychain-3.png", label: "Customer storefront" },
+    ],
+  },
+  {
+    title: "QuickChat",
+    summary: "Messaging and video\u00a0calls.",
+    description:
+      "A real-time chat app with online status, peer-to-peer video calls and an AI assistant that follows the conversation.",
+    github: "https://github.com/mauryashiva/QuickChat",
+    links: [{ label: "Live demo", url: "https://quick-chat-opal-nu.vercel.app/" }],
+    technologies: ["MongoDB", "Express", "React", "Socket.IO", "WebRTC"],
+    cover: "/projects/quickchat-cover.svg",
+    screens: [
+      { src: "/projects/quickchat-3.png", label: "Chat conversation" },
+      { src: "/projects/quickchat-1.png", label: "Create an account" },
+      { src: "/projects/quickchat-2.png", label: "Profile settings" },
+    ],
+  },
+];
 
-function ProjectGallery({
-  images,
-  title,
-  autoPlay,
-}: {
-  autoPlay: boolean;
-  images: string[];
-  title: string;
-}) {
-  const [index, setIndex] = useState(0);
+const moreProjects: Project[] = [
+  {
+    title: "GenreLab",
+    summary: "Music genre classification.",
+    description:
+      "Upload a media file to identify its music genre, compare prediction scores and revisit recent results stored in your browser.",
+    github: "https://github.com/mauryashiva/media-genre-classifier",
+    technologies: ["PyTorch", "FastAPI", "Librosa", "CNN", "IndexedDB"],
+    screens: [
+      { src: "/projects/genrelab-2.png", label: "Genre predictions" },
+      { src: "/projects/genrelab-1.png", label: "Media upload and history" },
+    ],
+  },
+  {
+    title: "GymX Fitness",
+    summary: "Exercise search and workout plans.",
+    description:
+      "Find exercises by body area, explore a library of over 1,300 exercises offline and follow a weekly home workout plan.",
+    github: "https://github.com/mauryashiva/GymX-Fitness",
+    links: [{ label: "Live demo", url: "https://gym-x-fitness.vercel.app/" }],
+    technologies: ["React", "Tailwind", "Fuse.js", "Vite"],
+    screens: [
+      { src: "/projects/gymx-1.png", label: "Exercise search" },
+      { src: "/projects/gymx-2.png", label: "Exercises by body area" },
+      { src: "/projects/gymx-3.png", label: "Weekly home plan" },
+    ],
+  },
+  {
+    title: "Sentiment Analysis",
+    summary: "Text analysis and interactive charts.",
+    description:
+      "Upload a CSV file to classify text as positive, neutral or negative with RoBERTa. Track progress, explore the charts and export filtered results.",
+    github: "https://github.com/mauryashiva/sentiment-analysis-webapp",
+    technologies: ["Hugging Face", "FastAPI", "WebSockets", "Recharts"],
+    screens: [
+      { src: "/projects/sentiment-2.png", label: "Sentiment breakdown and results" },
+      { src: "/projects/sentiment-1.png", label: "CSV upload" },
+    ],
+  },
+];
 
-  useEffect(() => {
-    if (!autoPlay) return;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % images.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [autoPlay, images.length]);
-
+function ProjectLinks({ project }: { project: Project }) {
   return (
-    <div className="relative w-full aspect-16/10 group/gallery overflow-hidden bg-muted">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={index}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.4 }}
-          className="absolute inset-0"
+    <div className="relative flex w-fit flex-wrap items-center gap-x-4 max-[360px]:gap-x-2 font-bold tracking-tight sm:gap-x-5">
+      {project.links?.map(({ url, label }) => (
+        <a
+          key={url}
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 items-center gap-1 rounded-sm text-(--accent) underline-offset-4 hover:underline"
         >
-          <Image
-            src={images[index]}
-            alt={`${title} ${index + 1}`}
-            fill
-            className="object-cover"
-            priority={index === 0}
-            sizes="(max-width: 768px) 100vw, 33vw"
-          />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Navigation Dots - Updated Styling */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-1.5 z-30 max-sm:gap-5">
-        {images.map((_, idx) => (
-          <button
-            key={idx}
-            onClick={(e) => {
-              e.preventDefault();
-              setIndex(idx);
-            }}
-            className={cn(
-              "h-1.5 rounded-full transition-all duration-300 max-sm:relative max-sm:after:absolute max-sm:after:-inset-x-2 max-sm:after:-inset-y-3",
-              index === idx
-                ? "w-8 bg-white"
-                : "w-1.5 bg-white/50 hover:bg-white/80",
-            )}
-            aria-label={`Go to image ${idx + 1}`}
-          />
-        ))}
-      </div>
-
-      {/* Subtle Gradient Overlay */}
-      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent opacity-60" />
+          {label}
+          <ArrowUpRight aria-hidden="true" size="1em" />
+        </a>
+      ))}
+      {project.links && <span aria-hidden="true" className="h-6 w-px bg-(--rule)" />}
+      <a
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm underline-offset-4 hover:underline"
+      >
+        <SiGithub aria-hidden="true" size="1.15em" />
+        GitHub
+      </a>
     </div>
   );
 }
 
-/* ---------- Data ---------- */
+function ProjectDetails({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [screen, setScreen] = useState(project.screens[0]);
 
-const projects: Project[] = [
-  {
-    title: "Nivo - E-Commerce Platform",
-    description:
-      "Online store with live stock checks and order history.",
-    github: "https://github.com/mauryashiva/nivo",
-    images: [
-      "/projects/nivo-1.webp",
-      "/projects/nivo-2.webp",
-      "/projects/nivo-3.webp",
-    ],
-    tags: ["Next.js", "NestJS", "TypeScript", "PostgreSQL"],
-    links: [{ label: "Live Demo", url: "https://nivo-client.vercel.app/" }],
-  },
-  {
-    title: "Supply Chain AI Dashboard",
-    description:
-      "Enterprise SCM platform with Supabase Auth, AI demand forecasting, and real-time WebSocket sync for inventory management.",
-    github: "https://github.com/mauryashiva",
-    images: [
-      "/projects/supplychain-1.png",
-      "/projects/supplychain-2.png",
-      "/projects/supplychain-3.png",
-    ],
-    tags: ["FastAPI", "React", "Supabase", "Groq AI"],
-    links: [
-      {
-        label: "Admin",
-        url: "https://supply-chain-ai-dashboard-admin.vercel.app",
-        icon: <LayoutDashboard size={14} />,
-      },
-      {
-        label: "Customer",
-        url: "https://supply-chain-ai-dashboard-customer.vercel.app",
-        icon: <UserCircle size={14} />,
-      },
-    ],
-  },
-  {
-    title: "QuickChat - Real-Time App",
-    description:
-      "MERN stack suite with WebRTC P2P calls, Socket.IO presence, and a context-aware AI assistant.",
-    github: "https://github.com/mauryashiva/QuickChat",
-    images: [
-      "/projects/quickchat-1.png",
-      "/projects/quickchat-2.png",
-      "/projects/quickchat-3.png",
-    ],
-    tags: ["MongoDB", "Express", "React", "WebRTC"],
-    links: [
-      { label: "Live Demo", url: "https://quick-chat-opal-nu.vercel.app/" },
-    ],
-  },
-  {
-    title: "GenreLab - AI Classification",
-    description:
-      "PyTorch CNN engine that classifies media genres in real-time with local-first IndexedDB storage.",
-    github: "https://github.com/mauryashiva/media-genre-classifier",
-    images: ["/projects/genrelab-1.png", "/projects/genrelab-2.png"],
-    tags: ["PyTorch", "FastAPI", "Librosa", "CNN"],
-  },
-  {
-    title: "GymX Fitness Website",
-    description:
-      "Offline-first React app with 1,300+ local exercises and Fuse.js smart search.",
-    github: "https://github.com/mauryashiva/GymX-Fitness",
-    images: [
-      "/projects/gymx-1.png",
-      "/projects/gymx-2.png",
-      "/projects/gymx-3.png",
-    ],
-    tags: ["React", "Tailwind", "Fuse.js", "Vite"],
-    links: [{ label: "Live Demo", url: "https://gym-x-fitness.vercel.app/" }],
-  },
-  {
-    title: "Sentiment Analysis WebApp",
-    description:
-      "FastAPI tool using RoBERTa Transformers and WebSockets for real-time CSV data analysis.",
-    github: "https://github.com/mauryashiva/sentiment-analysis-webapp",
-    images: ["/projects/sentiment-1.png", "/projects/sentiment-2.png"],
-    tags: ["Hugging Face", "FastAPI", "WebSockets", "Recharts"],
-  },
-];
-
-/* ---------- Main Component ---------- */
-
-export function Projects() {
-  const phone = usePhoneLayout();
-  const reducedMotion = useReducedMotion();
-  const track = useRef<HTMLDivElement>(null);
-  const [current, setCurrent] = useState(0);
-
-  function step(direction: -1 | 1) {
-    const row = track.current;
-    if (!row) return;
-    const target = row.children[current + direction] as HTMLElement | undefined;
-    if (!target) return;
-    row.scrollTo({
-      left: target.offsetLeft - (row.children[0] as HTMLElement).offsetLeft,
-      behavior: reducedMotion ? "instant" : "smooth",
-    });
-  }
-
-  // Rotation can reset the track's scroll position when switching to the grid.
   useEffect(() => {
-    const row = track.current;
-    if (!phone || !row) return;
-    const observer = new ResizeObserver(updatePosition);
-    observer.observe(row);
-    return () => observer.disconnect();
-  }, [phone]);
-
-  function updatePosition() {
-    const row = track.current;
-    if (!row || row.children.length < 2) return;
-    const first = row.children[0] as HTMLElement;
-    const second = row.children[1] as HTMLElement;
-    const stride = second.offsetLeft - first.offsetLeft;
-    if (!stride) return;
-    const nearest = Math.round(row.scrollLeft / stride);
-    setCurrent(Math.max(0, Math.min(nearest, projects.length - 1)));
-  }
+    dialog.current?.showModal();
+  }, []);
 
   return (
-    <section id="projects" className="max-w-7xl mx-auto px-6 pt-0 pb-12 max-sm:w-full max-sm:scroll-mt-4">
-      <div className="flex flex-col mb-10 max-sm:mb-4">
-        <motion.h2
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={fastSpring}
-          className="max-sm:text-[1.75rem] text-4xl md:text-6xl font-extrabold tracking-tight text-foreground mb-3"
-        >
-          Project Showcase
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ ...fastSpring, delay: 0.1 }}
-          className="max-sm:hidden text-lg md:text-xl text-muted-foreground font-medium max-w-2xl"
-        >
-          A collection of my latest works and creations, built with precision
-          and modern tech stacks.
-        </motion.p>
-      </div>
-
-      <div
-        ref={track}
-        onScroll={phone ? updatePosition : undefined}
-        className="grid gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-sm:-mx-6 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:gap-3 max-sm:overflow-x-auto max-sm:overscroll-x-contain max-sm:px-5 max-sm:py-1 no-scrollbar"
-      >
-        {projects.map((project, i) => (
-          <motion.div
-            key={project.title}
-            initial={{ opacity: 0, y: 30 }}
-            animate={phone ? { opacity: 1, y: 0 } : undefined}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={phone ? { duration: 0 } : { ...fastSpring, delay: i * 0.1 }}
-            className="group flex flex-col h-full max-sm:h-auto max-sm:min-w-0 max-sm:shrink-0 max-sm:basis-[calc(100%-1.5rem)] max-sm:snap-start max-sm:snap-always max-sm:border-border max-sm:bg-background rounded-3xl border border-muted bg-card overflow-hidden hover:border-primary/40 transition-all duration-500 shadow-sm hover:shadow-xl"
+    <dialog
+      ref={dialog}
+      aria-labelledby="project-title"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) dialog.current?.close();
+      }}
+      className={`${styles.details} m-auto max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl bg-background text-(--ink) shadow-2xl`}
+    >
+      <div className="px-5 pb-6 sm:px-8 sm:pb-8">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-2 bg-background pt-4 pb-2 sm:pt-6">
+          <h3 id="project-title" className="text-2xl font-extrabold tracking-tight sm:text-4xl">
+            {project.title}
+          </h3>
+          <button
+            type="button"
+            aria-label="Close project details"
+            onClick={() => dialog.current?.close()}
+            className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-muted"
           >
-            {/* Gallery Top */}
-            <ProjectGallery
-              images={project.images}
-              title={project.title}
-              autoPlay={!phone || (i === current && !reducedMotion)}
-            />
-
-            {/* Content Bottom */}
-            <div className="flex flex-col grow p-6 max-sm:p-4">
-              {project.featured && (
-                <div className="flex items-center gap-1.5 text-primary text-[10px] font-bold tracking-widest uppercase mb-2">
-                  <ShieldCheck size={14} /> Featured Project
-                </div>
-              )}
-
-              <h3 className="text-xl max-sm:text-lg font-bold mb-2 text-foreground group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6 max-sm:mb-4 max-sm:leading-5 sm:line-clamp-2">
-                {project.description}
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-8 mt-auto max-sm:gap-1.5 max-sm:mb-4">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[10px] font-bold px-2.5 max-sm:px-2 max-sm:bg-muted py-1 rounded-md bg-secondary text-secondary-foreground"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Action Buttons */}
-              <div
-                className={cn(
-                  "grid grid-cols-2 gap-3",
-                  project.links && project.links.length > 1 &&
-                    "max-sm:grid-cols-[1fr_1fr_1.3fr] max-sm:gap-2 max-sm:[&_svg]:hidden max-sm:[&_span]:hidden",
-                  !project.links?.length && "max-sm:grid-cols-1",
-                )}
-              >
-                <Link
-                  href={project.github}
-                  target="_blank"
-                  className={cn(
-                    project.links && project.links.length > 1
-                      ? "col-span-2 max-sm:col-span-1"
-                      : "col-span-1",
-                  )}
-                >
-                  <Button
-                    variant="outline"
-                    className="w-full h-10 max-sm:h-11 max-sm:px-2 border-muted max-sm:border-border hover:bg-secondary text-xs font-bold rounded-xl"
-                  >
-                    <Github size={16} className="mr-2" /> Code
-                  </Button>
-                </Link>
-
-                {project.links?.map((link) => (
-                  <Link
-                    key={link.label}
-                    href={link.url}
-                    target="_blank"
-                    className="col-span-1"
-                  >
-                    <Button className="w-full h-10 max-sm:h-11 max-sm:px-2 bg-primary hover:bg-primary/90 text-xs font-bold rounded-xl shadow-none">
-                      {link.icon ? (
-                        <span className="mr-2">{link.icon}</span>
-                      ) : (
-                        <ExternalLink size={14} className="mr-2" />
-                      )}
-                      {link.label}
-                    </Button>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        ))}
+            <X aria-hidden="true" size={22} />
+          </button>
+        </div>
+        <p className="leading-relaxed text-(--secondary)">{project.description}</p>
+        <p className="mt-3 text-sm font-medium text-(--secondary)">
+          {project.technologies.join("  ·  ")}
+        </p>
+        <div className="mt-2 mb-4 max-sm:text-sm">
+          <ProjectLinks project={project} />
+        </div>
+        <a
+          href={screen.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${screen.label} in a new tab`}
+          className={`relative block overflow-hidden rounded-lg border bg-muted ${project === featured ? "aspect-16/10" : "aspect-2/1"}`}
+        >
+          <Image
+            key={screen.src}
+            src={screen.src}
+            alt={screen.label}
+            fill
+            sizes="(max-width: 768px) 94vw, 704px"
+            className="object-contain"
+          />
+          <span className="absolute right-2 bottom-2 rounded-md bg-black/65 p-2 text-white">
+            <Maximize2 aria-hidden="true" size={15} />
+          </span>
+        </a>
+        <div className="mt-4 flex justify-center gap-3">
+          {project.screens.map((item) => (
+            <button
+              type="button"
+              key={item.src}
+              aria-label={`Show ${item.label}`}
+              aria-pressed={screen === item}
+              onClick={() => setScreen(item)}
+              className="relative h-12 w-22 overflow-hidden rounded-md border aria-pressed:ring-2 aria-pressed:ring-(--accent) aria-pressed:ring-offset-2 aria-pressed:ring-offset-background sm:h-14 sm:w-26"
+            >
+              <Image src={item.src} alt="" fill sizes="104px" className="object-cover" />
+            </button>
+          ))}
+        </div>
       </div>
-      <CarouselControls
-        label="project"
-        index={current}
-        total={projects.length}
-        title={projects[current].title}
-        onStep={step}
-      />
+    </dialog>
+  );
+}
+
+function ProjectRow({ project, onOpen }: { project: Project; onOpen: () => void }) {
+  return (
+    <li className={styles.item}>
+      <span className={`${styles.cover} aspect-[1.86]`}>
+        <Image
+          src={project.cover ?? project.screens[0].src}
+          alt=""
+          fill
+          sizes="(max-width: 1023px) 46vw, (max-width: 1280px) 32vw, 384px"
+          className="object-fill"
+        />
+      </span>
+      <div>
+        <h3 className="leading-tight font-bold tracking-[-0.045em]">
+          <button
+            type="button"
+            onClick={onOpen}
+            aria-haspopup="dialog"
+            className="flex items-baseline gap-[0.35em] rounded-sm text-left after:absolute after:inset-0 hover:text-(--accent) focus-visible:text-(--accent)"
+          >
+            {project.title}
+            <ArrowUpRight aria-hidden="true" className="size-[0.85em] shrink-0 self-center" />
+          </button>
+        </h3>
+        <p className="mt-1 leading-[1.4] tracking-[-0.02em] text-(--secondary) text-pretty sm:mt-1.5">
+          {project.summary}
+        </p>
+      </div>
+    </li>
+  );
+}
+
+export function Projects() {
+  const [expanded, setExpanded] = useState(false);
+  const [active, setActive] = useState<Project | null>(null);
+  const extra = useRef<HTMLUListElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const didExpand = useRef(false);
+
+  // Expanded rows precede their toggle. Keep keyboard focus and the viewport together.
+  useEffect(() => {
+    if (!didExpand.current) return;
+    const region = expanded ? extra.current : toggle.current;
+    const target = expanded ? region?.querySelector("button") : toggle.current;
+    target?.focus({ preventScroll: true });
+    region?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [expanded]);
+
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className={`${styles.work} mx-auto w-full max-w-7xl scroll-mt-6 px-5 pb-12 sm:px-6`}
+    >
+      <h2
+        id="projects-heading"
+        className="mb-6 text-[clamp(2rem,9.1vw,2.75rem)] leading-[1.1] font-extrabold tracking-[-0.045em] md:mb-10 md:text-[clamp(2.75rem,5vw,3.75rem)]"
+      >
+        Selected Work<span aria-hidden="true" className="text-(--accent)">.</span>
+      </h2>
+
+      <article className={`${styles.featured} relative border-b border-(--rule) pb-4 md:pb-9`}>
+        <picture className={`${styles.cover} aspect-[51/31] sm:aspect-16/10`}>
+          <source media="(max-width: 639px)" srcSet="/projects/nivo-mobile.webp" />
+          <Image
+            src={featured.screens[0].src}
+            alt="Nivo storefront with a featured pair of wireless headphones"
+            unoptimized
+            width={1344}
+            height={840}
+            className="size-full object-cover"
+          />
+        </picture>
+        <div className="text-[clamp(1.0625rem,4.7vw,1.25rem)] md:text-[clamp(1rem,1.95vw,1.5rem)]">
+          <p className="mb-3 hidden text-[0.78em] font-extrabold tracking-[0.045em] text-(--accent) uppercase md:block">
+            E-commerce
+          </p>
+          <h3 className="text-[1.8em] leading-[1.1] font-extrabold tracking-[-0.05em] md:text-[2.75em]">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => setActive(featured)}
+              className="rounded-sm after:absolute after:inset-0 hover:text-(--accent) focus-visible:text-(--accent)"
+            >
+              {featured.title}
+            </button>
+          </h3>
+          <p className="mt-1 max-w-[27ch] leading-[1.38] tracking-[-0.025em] md:mt-4">{featured.summary}</p>
+          <p className="mt-5 hidden text-[0.82em] tracking-tight text-(--secondary) md:block">
+            {featured.technologies.slice(0, 3).join("  ·  ")}
+          </p>
+          <div className="mt-1.5 md:mt-5 lg:mt-8">
+            <ProjectLinks project={featured} />
+          </div>
+        </div>
+      </article>
+
+      <ul className={styles.list}>
+        {highlights.map((project) => (
+          <ProjectRow key={project.title} project={project} onOpen={() => setActive(project)} />
+        ))}
+      </ul>
+      <ul ref={extra} id="more-projects" hidden={!expanded} className={`${styles.list} ${styles.more} scroll-mb-32 md:scroll-mb-20`}>
+        {moreProjects.map((project) => (
+          <ProjectRow key={project.title} project={project} onOpen={() => setActive(project)} />
+        ))}
+      </ul>
+      <button
+        ref={toggle}
+        type="button"
+        aria-controls="more-projects"
+        aria-expanded={expanded}
+        onClick={() => {
+          didExpand.current = true;
+          setExpanded((open) => !open);
+        }}
+        className="mx-auto mt-2 flex min-h-12 items-center gap-2 rounded-lg px-3 text-[1.0625rem] font-bold tracking-tight text-(--accent) hover:bg-muted sm:mt-3 sm:text-lg lg:text-xl"
+      >
+        {expanded ? "Show fewer projects" : "View all projects"}
+        <ChevronDown aria-hidden="true" size="1.15em" className="motion-safe:transition-transform in-aria-expanded:rotate-180" />
+      </button>
+
+      {active && <ProjectDetails project={active} onClose={() => setActive(null)} />}
     </section>
   );
 }

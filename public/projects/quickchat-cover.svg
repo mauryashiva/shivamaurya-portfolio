@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 196" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="messages" x2="1" y2="1">
+      <stop stop-color="#faf9ff"/>
+      <stop offset="1" stop-color="#efecff"/>
+    </linearGradient>
+    <linearGradient id="active">
+      <stop stop-color="#766cff"/>
+      <stop offset="1" stop-color="#6564eb"/>
+    </linearGradient>
+    <linearGradient id="bubble" x2="0" y2="1">
+      <stop stop-color="#b8a5ff"/>
+      <stop offset="1" stop-color="#9a80ff"/>
+    </linearGradient>
+    <g id="contact">
+      <circle cx="23" cy="0" r="7" fill="#888fcb"/>
+      <path d="M39 0h40" stroke="#636a93" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <path fill="url(#messages)" d="M0 0h320v196H0z"/>
+  <path fill="#202744" d="M0 0h121v196H0z"/>
+  <path fill="#212748" d="M0 0h320v26H0z"/>
+  <path stroke="#8891c1" stroke-opacity=".25" d="M0 26h320M121 0v26"/>
+  <circle cx="22" cy="13" r="4" fill="#858bca"/>
+  <g fill="#fff">
+    <circle cx="288" cy="13" r="1.8"/>
+    <circle cx="295" cy="13" r="1.8"/>
+    <circle cx="302" cy="13" r="1.8"/>
+  </g>
+  <use href="#contact" y="49"/>
+  <use href="#contact" y="78"/>
+  <rect x="9" y="94" width="103" height="25" rx="6" fill="url(#active)"/>
+  <circle cx="23" cy="106.5" r="7" fill="#a6a8ff"/>
+  <path d="M39 106.5h40" stroke="#bec1ff" stroke-width="5" stroke-linecap="round"/>
+  <use href="#contact" y="135"/>
+  <use href="#contact" y="164"/>
+  <rect x="195" y="45" width="111" height="22" rx="7" fill="url(#bubble)"/>
+  <rect x="136" y="82" width="89" height="22" rx="7" fill="#dcdcf2"/>
+  <rect x="221" y="117" width="85" height="22" rx="7" fill="url(#bubble)"/>
+  <path d="M207 56h85M148 93h63M232 128h61" stroke="#fff" stroke-opacity=".25" stroke-linecap="round" stroke-width="4"/>
+  <rect x="131" y="157" width="179" height="29" rx="14.5" fill="white"/>
+  <rect x="135" y="161" width="140" height="21" rx="10.5" fill="#e3e4f5"/>
+  <circle cx="294" cy="171.5" r="11.5" fill="#5935f6"/>
+  <path d="m290 166 10 5.5-10 5.5 2-5.5z" fill="white"/>
+</svg>
