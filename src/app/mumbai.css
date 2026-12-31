@@ -930,7 +930,6 @@ html:has(.bay) {
 }
 #contact {
   margin-top: 42px;
-  border-top: 1px solid var(--line);
 }
 .say {
   text-align: center;
