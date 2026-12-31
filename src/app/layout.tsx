@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Shiva Maurya is a Full Stack Developer and AI Engineer specializing in Next.js, FastAPI, Machine Learning, and scalable real-time applications.",
+    "Shiva Maurya is a full-stack developer and AI engineer in Mumbai. Explore his freelance ERP work, AI dashboards, online storefronts and real-time apps.",
 
   keywords: [
     "Shiva Maurya",
