@@ -1,6 +1,6 @@
 export function About() {
   return (
-    <section id="about" className="max-w-7xl mx-auto px-6 pt-0 pb-24">
+    <section className="max-w-7xl mx-auto px-6 pt-0 pb-24">
       <div className="max-w-3xl">
         {/* Heading */}
         <h2 className="text-2xl md:text-3xl font-bold mb-6">About Me</h2>
@@ -26,3 +26,4 @@ export function About() {
     </section>
   );
 }
+

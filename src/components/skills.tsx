@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-const skillGroups = [
+export const skillGroups = [
   {
     title: "Programming",
     skills: ["Python", "JavaScript", "TypeScript", "Java", "C++"],
@@ -76,3 +76,4 @@ export function Skills() {
     </section>
   );
 }
+

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="900" viewBox="0 0 660 900">
+ <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".029 .003" numOctaves="5" stitchTiles="stitch" seed="18" result="wide"/>
+  <feTurbulence type="fractalNoise" baseFrequency=".48 .032" numOctaves="3" stitchTiles="stitch" seed="4" result="fibres"/>
+  <feComposite in="wide" in2="fibres" operator="arithmetic" k2=".55" k3=".45" result="mix"/>
+  <feColorMatrix in="mix" type="saturate" values="0"/>
+  <feComponentTransfer>
+   <feFuncR type="table" tableValues=".1 .14 .19 .23 .32 .51 .66 .78 .86 .94 1"/>
+   <feFuncG type="table" tableValues=".02 .04 .06 .08 .12 .235 .34 .49 .62 .67 .72"/>
+   <feFuncB type="table" tableValues="0 .01 .02 .025 .04 .084 .15 .23 .26 .31 .4"/>
+   <feFuncA type="linear" slope="0" intercept="1"/>
+  </feComponentTransfer>
+  <feDisplacementMap in2="wide" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+ </filter>
+ <rect width="660" height="900" fill="#733511"/>
+ <rect width="660" height="900" filter="url(#grain)"/>
+ <path d="M2 0v900M217 0v900M439 0v900" stroke="#220900" stroke-opacity=".6" stroke-width="2"/>
+ <path d="M4 0v900M219 0v900M441 0v900" stroke="#ffd897" stroke-opacity=".3"/>
+ <path d="M217 0h222v900H217z" opacity=".13"/>
+</svg>

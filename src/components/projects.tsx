@@ -108,6 +108,8 @@ const moreProjects: Project[] = [
   },
 ];
 
+export const studioProjects = [...highlights, featured, ...moreProjects];
+
 function ProjectLinks({ project }: { project: Project }) {
   return (
     <div className="relative flex w-fit flex-wrap items-center gap-x-4 max-[360px]:gap-x-2 font-bold tracking-tight sm:gap-x-5">
@@ -340,3 +342,4 @@ export function Projects() {
     </section>
   );
 }
+

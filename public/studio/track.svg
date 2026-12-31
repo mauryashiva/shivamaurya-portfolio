@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 798 922">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffedc4"/><stop offset=".74" stop-color="#f7cf8b"/><stop offset=".75" stop-color="#266964"/><stop offset="1" stop-color="#123b37"/></linearGradient>
+  <pattern id="windows" width="11" height="14" patternUnits="userSpaceOnUse"><rect width="11" height="14" fill="#337978"/><rect width="4" height="6" fill="#f2c48b"/></pattern>
+  <pattern id="ties" width="24" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(38)"><rect width="5" height="16" fill="#b97949"/></pattern>
+ </defs>
+ <rect y="585" width="580" height="321" fill="url(#sky)"/>
+ <circle cx="540" cy="630" r="151" fill="#ffb41b"/>
+ <path fill="#5a9388" d="M0 700H99V655H134V696H155V644H190V684H241V665H266V702H290V639H314V669H349V704H402V687H418V660H444V691H498V720H579V781H0Z"/>
+ <path fill="url(#windows)" d="M0 763H118V702H130V667H176V731H193V684H221V697H245V721H274V679H307V711H365V687H402V749H416V733H440V716H489V751H535V800H0Z"/>
+ <path d="M0 817L60 714L81 741L110 713L155 762L210 746L270 771L332 743L499 788H552V906H0Z" fill="#10423c"/>
+ <path d="M0 914Q94 796 548 784Q218 824 176 914Z" fill="url(#ties)"/>
+ <path d="M44 892Q105 809 548 784M156 895Q208 831 548 784" fill="none" stroke="#f6c389" stroke-width="5"/>
+ <path d="M100 580V778M224 600V785M302 662V788M365 698V786M424 720V782M75 610L551 778" fill="none" stroke="#193c32" stroke-width="3"/>
+</svg>

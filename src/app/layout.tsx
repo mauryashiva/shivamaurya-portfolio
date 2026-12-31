@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "Shiva Maurya Portfolio",
     images: [
       {
-        url: "/profile.jpeg",
+        url: "/profile1.jpeg",
         width: 1200,
         height: 630,
         alt: "Shiva Maurya",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     title: "Shiva Maurya | Full Stack Developer",
     description:
       "Portfolio of Shiva Maurya showcasing AI and Full Stack projects.",
-    images: ["/profile.jpeg"],
+    images: ["/profile1.jpeg"],
     creator: "@themauryashiva",
   },
 
@@ -83,7 +83,7 @@ export default function RootLayout({
     "@type": "Person",
     name: "Shiva Maurya",
     url: "https://shivamaurya.in",
-    image: "https://shivamaurya.in/profile.jpeg",
+    image: "https://shivamaurya.in/profile1.jpeg",
     jobTitle: "Full Stack Developer & AI Engineer",
     description:
       "Full Stack Developer specializing in Next.js, FastAPI, AI and Machine Learning applications.",
@@ -121,3 +121,4 @@ export default function RootLayout({
     </html>
   );
 }
+

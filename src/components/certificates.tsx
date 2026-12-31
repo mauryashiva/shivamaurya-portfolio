@@ -24,7 +24,7 @@ const issuers = {
   },
 };
 
-const certificates = [
+export const certificates = [
   { title: "Cloud Computing Fundamentals", issuer: issuers.ibm, file: "cloud" },
   { title: "Introduction to Cybersecurity", issuer: issuers.cisco, file: "cybersecurity" },
   { title: "API Fundamentals Student Expert", issuer: issuers.postman, file: "postman-api" },
@@ -129,3 +129,4 @@ export function Certificates() {
     </section>
   );
 }
+
