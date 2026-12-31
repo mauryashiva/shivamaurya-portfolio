@@ -31,11 +31,11 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    skills: ["FastAPI", "Node.js", "Express.js", "REST APIs", "WebSockets"],
+    skills: ["FastAPI", "NestJS", "Node.js", "Express.js", "REST APIs", "WebSockets"],
   },
   {
     title: "Database",
-    skills: ["MongoDB", "MySQL", "Supabase", "PostgreSQL"],
+    skills: ["MongoDB", "MySQL", "Supabase", "PostgreSQL", "Prisma"],
   },
   {
     title: "Tools / DevOps",

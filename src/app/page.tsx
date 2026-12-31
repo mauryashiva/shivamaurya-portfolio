@@ -1,6 +1,6 @@
-import Studio from "@/components/studio";
-import "./studio.css";
+import Mumbai from "@/components/mumbai";
+import "./mumbai.css";
 
 export default function HomePage() {
-  return <Studio />;
+  return <Mumbai />;
 }

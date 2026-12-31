@@ -108,6 +108,7 @@ const moreProjects: Project[] = [
   },
 ];
 
+export const bayProjects = [featured, ...highlights, ...moreProjects];
 export const studioProjects = [...highlights, featured, ...moreProjects];
 
 function ProjectLinks({ project }: { project: Project }) {

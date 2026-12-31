@@ -101,7 +101,6 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="system"
           enableSystem
-          disableTransitionOnChange
         >
           {/* Main content wrapper */}
           <main className="flex-1">{children}</main>
