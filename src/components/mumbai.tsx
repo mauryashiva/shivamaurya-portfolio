@@ -40,7 +40,6 @@ import { certificates } from "./certificates";
 import { skillGroups } from "./skills";
 import { bayProjects } from "./projects";
 import { contactEmail, contactMailto } from "@/lib/contact";
-import { useOrbitScroll } from "./use-orbit-scroll";
 import { Portrait } from "./portrait";
 import {
   FaGithub,
@@ -99,8 +98,7 @@ const orbitLinks = [
   ["X", social.X, FaXTwitter],
 ] as const;
 
-function ProfileLinks({ paused }: { paused: boolean }) {
-  const ring = useOrbitScroll(orbitLinks.length, paused);
+function ProfileLinks() {
   return (
     <div className="orbit">
       <div className="orbit-trail" aria-hidden="true">
@@ -108,7 +106,7 @@ function ProfileLinks({ paused }: { paused: boolean }) {
         <i />
       </div>
       <Portrait />
-      <nav ref={ring} aria-label="Connect with Shiva">
+      <nav aria-label="Connect with Shiva">
         {orbitLinks.map(([label, href, Icon], index) => (
           <a
             key={label}
@@ -470,7 +468,7 @@ export default function Mumbai() {
       <section id="hero" className="landing">
         <div className="constellation" aria-hidden="true" />
         <div className="intro">
-          <ProfileLinks paused={still} />
+          <ProfileLinks />
           <div className="greeting">
             <span className="location">
               <MapPin size={17} /> Mumbai, India
