@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import Image from "next/image";
 import { useTheme } from "next-themes";
 import {
   Sun,
@@ -33,6 +32,9 @@ import {
   SiNestjs,
   SiPostgresql,
   SiPytorch,
+  SiTypescript,
+  SiPrisma,
+  SiSupabase,
 } from "react-icons/si";
 import { certificates } from "./certificates";
 import { skillGroups } from "./skills";
@@ -70,6 +72,14 @@ const skills = [
   ["NestJS", SiNestjs],
   ["PostgreSQL", SiPostgresql],
   ["PyTorch", SiPytorch],
+] as const;
+const erpTools = [
+  ["Next.js", SiNextdotjs],
+  ["TypeScript", SiTypescript],
+  ["NestJS", SiNestjs],
+  ["Prisma", SiPrisma],
+  ["PostgreSQL", SiPostgresql],
+  ["Supabase", SiSupabase],
 ] as const;
 const social = {
   GitHub: "https://github.com/mauryashiva",
@@ -223,8 +233,7 @@ function Story({ open }: { open: (p: Panel) => void }) {
       <section id="about">
         <h2>About me</h2>
         <p>
-          I build full-stack apps in Mumbai, from real-time chat to inventory
-          forecasting.{" "}
+          I design and build web apps, from online stores to business tools.{" "}
           <button className="inline-link" onClick={() => open("About me")}>
             More <ArrowUpRight />
           </button>
@@ -251,7 +260,7 @@ function Story({ open }: { open: (p: Panel) => void }) {
         <button
           className="experience"
           onClick={() => open("SKM Steels")}
-          aria-label="Read the SKM Steels freelance case study"
+          aria-label="SKM Steels freelance project details"
         >
           <svg viewBox="0 0 56 56" aria-hidden="true">
             <path d="M2 35 36 19 54 25 20 42Z" fill="#bbcfea" />
@@ -272,11 +281,11 @@ function Story({ open }: { open: (p: Panel) => void }) {
             </span>
             Full-stack developer
             <span className="summary">
-              Built purchasing, inventory and finance workflows for a
-              multi-division ERP.
+              Built an ERP system to manage purchasing, inventory, sales and
+              accounting across multiple divisions.
             </span>
             <span className="inline-link">
-              Case study <ArrowUpRight />
+              Project details <ArrowUpRight />
             </span>
           </span>
         </button>
@@ -536,24 +545,16 @@ export default function Mumbai() {
           )}
           {panel === "About me" && (
             <div className="bio">
-              <Image
-                src="/profile1.jpeg"
-                alt="Shiva Maurya"
-                width={130}
-                height={130}
-                unoptimized
-              />
               <p>
-                I’m Shiva, a full-stack developer based in Mumbai with a
-                background in information technology. I work with TypeScript and
-                Python to connect web interfaces, APIs and machine learning
-                models.
+                I’m Shiva Maurya, a full-stack developer. I enjoy taking an idea
+                and turning it into an app that’s easy to use. I work on
+                everything from the layout to the database.
               </p>
               <p>
-                I built Nivo for online shopping, QuickChat for messaging and
-                video calls, and a supply chain dashboard for tracking stock and
-                forecasting demand. My freelance work includes a multi-division
-                ERP for SKM Steels.
+                I built Nivo for online shopping and QuickChat for messaging and
+                video calls. As a freelancer, I helped SKM Steels manage
+                purchases, stock, and invoices across divisions in one ERP
+                system.
               </p>
               <a className="pill primary" href={social.Résumé} {...external}>
                 Résumé <ArrowUpRight />
@@ -571,25 +572,22 @@ export default function Mumbai() {
             <div className="case-study">
               <strong>Freelance full-stack developer</strong>
               <p>
-                I worked on an ERP for SKM Steels to help teams manage
-                purchases, inventory and finance across divisions.
+                I developed features for purchase orders, stock management,
+                production planning and sales invoicing.
               </p>
-              <h3>Shared records</h3>
               <p>
-                I built controls so the head office could maintain item and
-                ledger records while each division could view the records
-                available to it.
+                I also built user permissions, tax calculations and automated
+                accounting entries.
               </p>
-              <h3>Purchasing and finance</h3>
-              <p>
-                I worked on purchase bills, configurable charges and tax
-                calculations, and the accounting entries created from those
-                bills.
-              </p>
-              <h3>Tools</h3>
-              <p>
-                Next.js · NestJS · TypeScript · Prisma · PostgreSQL · Supabase
-              </p>
+              <h3>Technologies</h3>
+              <ul className="stack-list">
+                {erpTools.map(([name, Icon]) => (
+                  <li key={name}>
+                    <Icon aria-hidden="true" />
+                    {name}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
           {typeof panel === "number" && <Gallery index={panel} />}

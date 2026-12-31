@@ -1197,11 +1197,8 @@ html:has(.bay) {
 .bay .options {
   margin: 22px 0 0;
 }
-.bio img {
-  float: left;
-  margin: 0 16px 10px 0;
-  border-radius: 16px;
-  width: 106px;
+.case-study .stack-list {
+  margin: 0;
 }
 
 .bay-dialog:has(.gallery) {
